@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Premium Restaurant Websites - UK Independent Restaurants & Takeaways</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface2: #161619;
+    --text: #eae7e2;
+    --muted: #5a5a5e;
+    --border: #1e1e22;
+    --accent: #d4a962;
+    --accent2: #f5c776;
+    --accent3: #e8793a;
+    --r: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── Mesh Gradient Background ─── */
+  .mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .mesh-bg canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ─── Hero Section with Text Mask Reveal ─── */
+  .hero-section {
+    position: relative;
+    min-height: 300vh;
+    z-index: 1;
+  }
+  .hero-sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    overflow: hidden;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Text Mask Effect */
+  .hero-mask-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-title {
+    font-size: clamp(48px, 12vw, 160px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(234, 231, 226, 0.12);
+    position: relative;
+  }
+  .hero-title-fill {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(48px, 12vw, 160px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #d4a962 0%, #f5c776 50%, #e8793a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    clip-path: inset(100% 0 0 0);
+  }
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 24px;
+    max-width: 500px;
+    line-height: 1.5;
+    opacity: 0;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    opacity: 0;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    font-size: 12px;
+    color: var(--muted);
+    animation: pulse 2s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+  @keyframes scrollLine { 0%,100% { transform: scaleY(0.5); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+  /* ─── Kinetic Marquee ─── */
+  .marquee-section {
+    position: relative;
+    z-index: 2;
+    padding: 60px 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, transparent, rgba(9,9,11,0.9));
+  }
+  .marquee-row {
+    display: flex;
+    white-space: nowrap;
+    will-change: transform;
+    padding: 16px 0;
+  }
+  .marquee-row + .marquee-row { margin-top: 8px; }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 40px;
+    flex-shrink: 0;
+    font-size: clamp(40px, 8vw, 100px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .marquee-filled {
+    color: var(--text);
+  }
+  .marquee-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(234, 231, 226, 0.25);
+  }
+  .marquee-item .dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin: 0 32px;
+    opacity: 0.6;
+  }
+
+  /* ─── City Filter Navigation ─── */
+  .city-nav {
+    position: relative;
+    z-index: 3;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .city-btn {
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .city-btn:hover, .city-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ─── Restaurant Grid Section ─── */
+  .grid-section {
+    position: relative;
+    z-index: 2;
+    padding: 80px 24px 120px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(212, 169, 98, 0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 50ch;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Spotlight Grid */
+  .restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .restaurant-card {
+    background: var(--surface);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease;
+  }
+  .restaurant-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: radial-gradient(circle 250px at var(--mx, 50%) var(--my, 50%), rgba(212, 169, 98, 0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .restaurant-card:hover::before { opacity: 1; }
+  .restaurant-card:hover { background: var(--surface2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .city-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 100px;
+    background: rgba(212, 169, 98, 0.15);
+    color: var(--accent);
+  }
+  .cuisine-type {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .restaurant-name {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .restaurant-card:hover .restaurant-name { color: var(--accent); }
+  .restaurant-address {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .restaurant-phone {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .view-site {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.3s;
+  }
+  .restaurant-card:hover .view-site { gap: 10px; }
+  .view-site::after { content: '\2192'; }
+
+  /* ─── Odometer Counter ─── */
+  .counter-section {
+    position: relative;
+    z-index: 2;
+    padding: 100px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .counter-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 48px;
+    text-align: center;
+  }
+  .counter-item {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .counter-num {
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .counter-label {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 60px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .footer-brand {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .footer-text {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .footer-link {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .footer-link:hover { text-decoration: underline; }
+  .footer-date {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+    margin-top: 16px;
+  }
+
+  /* ─── Animations ─── */
+  .fade-up { opacity: 0; transform: translateY(30px); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    .hero-stats { gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .city-nav { gap: 8px; }
+    .city-btn { padding: 10px 16px; font-size: 12px; }
+    .restaurant-grid { grid-template-columns: 1fr; }
+    .counter-grid { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mesh Gradient Background -->
+<div class="mesh-bg">
+  <canvas id="meshCanvas"></canvas>
+</div>
+
+<!-- Hero Section with Text Mask Reveal -->
+<section class="hero-section">
+  <div class="hero-sticky">
+    <div class="hero-label">Premium Restaurant Websites</div>
+    <div class="hero-mask-container">
+      <div class="hero-title">50<br>WEBSITES<br>DEPLOYED</div>
+      <div class="hero-title-fill">50<br>WEBSITES<br>DEPLOYED</div>
+    </div>
+    <p class="hero-subtitle">Stunning, permanent websites for UK independent restaurants and takeaways. All live since April 2026.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Cities</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50</div>
+        <div class="hero-stat-label">Restaurants</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">9</div>
+        <div class="hero-stat-label">Cuisines</div>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll to explore</div>
+  </div>
+</section>
+
+<!-- Kinetic Marquee -->
+<section class="marquee-section">
+  <div class="marquee-row marquee-filled" data-speed="1" data-direction="left">
+    <div class="marquee-content">
+      <span class="marquee-item">MANCHESTER<span class="dot"></span></span>
+      <span class="marquee-item">BIRMINGHAM<span class="dot"></span></span>
+      <span class="marquee-item">LONDON<span class="dot"></span></span>
+      <span class="marquee-item">LEEDS<span class="dot"></span></span>
+      <span class="marquee-item">GLASGOW<span class="dot"></span></span>
+    </div>
+  </div>
+  <div class="marquee-row marquee-outline" data-speed="0.7" data-direction="right">
+    <div class="marquee-content">
+      <span class="marquee-item">CHINESE<span class="dot"></span></span>
+      <span class="marquee-item">INDIAN<span class="dot"></span></span>
+      <span class="marquee-item">ITALIAN<span class="dot"></span></span>
+      <span class="marquee-item">BRITISH<span class="dot"></span></span>
+      <span class="marquee-item">THAI<span class="dot"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- City Filter Navigation -->
+<nav class="city-nav">
+  <button class="city-btn active" data-city="all">All Cities</button>
+  <button class="city-btn" data-city="Manchester">Manchester</button>
+  <button class="city-btn" data-city="Birmingham">Birmingham</button>
+  <button class="city-btn" data-city="London">London</button>
+  <button class="city-btn" data-city="Leeds">Leeds</button>
+  <button class="city-btn" data-city="Glasgow">Glasgow</button>
+</nav>
+
+<!-- Restaurant Grid Section -->
+<section class="grid-section">
+  <div class="section-header fade-up">
+    <div class="section-tag">Live Websites</div>
+    <h2 class="section-title">Explore All 50 Restaurants</h2>
+    <p class="section-desc">Each card links to a live, permanent website. Move your cursor across the grid to see the spotlight effect.</p>
+  </div>
+
+  <div class="restaurant-grid" id="restaurantGrid">
+    <!-- Manchester -->
+    <a href="https://granite-frost-jnmg.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Shanghai Restaurant</h3>
+      <p class="restaurant-address">8 Faulkner Street, M1 4EE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 236 2888</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://dewy-epoch-bba7.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">The Curry Hut</h3>
+      <p class="restaurant-address">142 Wilmslow Road, M14 5AH</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 224 7799</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://divine-tundra-vmps.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Golden Dragon Takeaway</h3>
+      <p class="restaurant-address">78 Oxford Road, M1 5NH</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 273 6655</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://velvet-quiche-jq7v.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Italian</span>
+      </div>
+      <h3 class="restaurant-name">Pizza Palace</h3>
+      <p class="restaurant-address">234 Deansgate, M3 4BQ</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 832 1122</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://orchid-sandal-m2vm.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Tandoori Grill</h3>
+      <p class="restaurant-address">56 Curry Mile, M14 6NA</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 225 9988</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://coral-gazebo-3ktt.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">British</span>
+      </div>
+      <h3 class="restaurant-name">Fish & Chips Express</h3>
+      <p class="restaurant-address">89 Market Street, M1 1PW</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 237 4433</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://unbound-breath-kysz.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Mediterranean</span>
+      </div>
+      <h3 class="restaurant-name">Kebab Kingdom</h3>
+      <p class="restaurant-address">167 Portland Street, M1 6DJ</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 228 5566</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://lucid-hazel-8q3s.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">American</span>
+      </div>
+      <h3 class="restaurant-name">Chicken Inn</h3>
+      <p class="restaurant-address">45 Piccadilly, M1 2AP</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 234 7788</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://noble-finch-kazf.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Thai</span>
+      </div>
+      <h3 class="restaurant-name">Thai Orchid</h3>
+      <p class="restaurant-address">123 King Street, M2 4WU</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 839 2211</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://trusty-larch-prhs.here.now/" target="_blank" class="restaurant-card" data-city="Manchester">
+      <div class="card-header">
+        <span class="city-badge">Manchester</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Bengal Spice</h3>
+      <p class="restaurant-address">201 Stockport Road, M13 0PG</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0161 271 3344</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <!-- Birmingham -->
+    <a href="https://grassy-pumice-d8qy.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Pakistani</span>
+      </div>
+      <h3 class="restaurant-name">Lahore Karahi</h3>
+      <p class="restaurant-address">348 Stratford Road, B11 4AE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 772 5566</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://blissful-steeple-vxdr.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Golden Wok</h3>
+      <p class="restaurant-address">67 High Street, B4 7SL</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 236 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://marine-wreath-cc4e.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Italian</span>
+      </div>
+      <h3 class="restaurant-name">Pizza House</h3>
+      <p class="restaurant-address">189 Broad Street, B15 1AY</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 643 2233</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://rising-sycam-apj4.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">British</span>
+      </div>
+      <h3 class="restaurant-name">The Chip Shop</h3>
+      <p class="restaurant-address">45 Bull Ring, B5 4BU</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 632 1100</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://happy-geyser-k3s2.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Spice Village</h3>
+      <p class="restaurant-address">278 Ladypool Road, B12 8JU</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 449 7788</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://coral-haven-8q32.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Turkish</span>
+      </div>
+      <h3 class="restaurant-name">Istanbul Kebab</h3>
+      <p class="restaurant-address">92 Corporation Street, B4 6TB</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 233 4455</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://starry-spirit-qjqn.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Dragon Palace</h3>
+      <p class="restaurant-address">156 Hagley Road, B16 9NZ</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 454 6677</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://opaque-monsoon-xyhx.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">American</span>
+      </div>
+      <h3 class="restaurant-name">Morley's Chicken</h3>
+      <p class="restaurant-address">234 Soho Road, B21 9LR</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 554 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://sleek-pillar-b76b.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Taste of India</h3>
+      <p class="restaurant-address">78 Moseley Road, B12 0DP</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 449 1122</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://holy-rafter-g34k.here.now/" target="_blank" class="restaurant-card" data-city="Birmingham">
+      <div class="card-header">
+        <span class="city-badge">Birmingham</span>
+        <span class="cuisine-type">British</span>
+      </div>
+      <h3 class="restaurant-name">Seaside Fish Bar</h3>
+      <p class="restaurant-address">45 Digbeth, B5 6DY</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0121 622 3344</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <!-- London -->
+    <a href="https://polite-prana-fz5d.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Lucky Star Chinese</h3>
+      <p class="restaurant-address">145 Whitechapel Road, E1 1DT</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7247 5566</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://russet-riddle-tr3s.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Brick Lane Curry House</h3>
+      <p class="restaurant-address">78 Brick Lane, E1 6RL</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7377 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://pastel-intent-h86z.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Italian</span>
+      </div>
+      <h3 class="restaurant-name">Soho Pizza</h3>
+      <p class="restaurant-address">34 Old Compton Street, W1D 4TF</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7437 2233</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://golden-plover-wcc3.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">British</span>
+      </div>
+      <h3 class="restaurant-name">Camden Fish & Chips</h3>
+      <p class="restaurant-address">89 Camden High Street, NW1 7JE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7485 1100</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://grassy-fennel-dpnq.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Tandoori Nights</h3>
+      <p class="restaurant-address">234 Edgware Road, W2 1DH</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7723 7788</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://oaken-diner-m2nw.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Mediterranean</span>
+      </div>
+      <h3 class="restaurant-name">Kebab Express</h3>
+      <p class="restaurant-address">56 King's Cross Road, WC1X 9LW</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7833 4455</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://marine-bridge-njbc.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Golden Dragon</h3>
+      <p class="restaurant-address">167 Gerrard Street, W1D 7JE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7437 6677</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://bitter-moment-47yh.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">American</span>
+      </div>
+      <h3 class="restaurant-name">Chicken Cottage</h3>
+      <p class="restaurant-address">278 Brixton Road, SW9 6DE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7738 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://lucid-lemon-545r.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Thai</span>
+      </div>
+      <h3 class="restaurant-name">Bangkok Street Food</h3>
+      <p class="restaurant-address">45 Old Street, EC1V 9HX</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 7253 1122</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://hallowed-cobble-a3pp.here.now/" target="_blank" class="restaurant-card" data-city="London">
+      <div class="card-header">
+        <span class="city-badge">London</span>
+        <span class="cuisine-type">Mediterranean</span>
+      </div>
+      <h3 class="restaurant-name">Mediterranean Grill</h3>
+      <p class="restaurant-address">123 Green Lanes, N16 9DR</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">020 8800 3344</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <!-- Leeds -->
+    <a href="https://pure-ivory-nd2a.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Pakistani</span>
+      </div>
+      <h3 class="restaurant-name">Pakistani Karahi</h3>
+      <p class="restaurant-address">67 Potternewton Lane, LS7 3LW</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 266 5566</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://marble-bonnet-kgk8.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Golden Palace</h3>
+      <p class="restaurant-address">234 Meanwood Road, LS6 4HS</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 275 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://sable-realm-hdar.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Italian</span>
+      </div>
+      <h3 class="restaurant-name">Pizza Delight</h3>
+      <p class="restaurant-address">89 Briggate, LS1 6BR</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 245 2233</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://silver-forge-eaja.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">British</span>
+      </div>
+      <h3 class="restaurant-name">The Fish Bar</h3>
+      <p class="restaurant-address">45 Headingley Lane, LS6 2AS</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 274 1100</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://topaz-cosmos-cpkh.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Curry Garden</h3>
+      <p class="restaurant-address">178 Harehills Lane, LS8 5BD</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 249 7788</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://grassy-pulsar-6gsf.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Mediterranean</span>
+      </div>
+      <h3 class="restaurant-name">Shish Kebab House</h3>
+      <p class="restaurant-address">56 Kirkgate, LS2 7DJ</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 243 4455</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://waxen-mustard-f3rr.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">China Garden</h3>
+      <p class="restaurant-address">123 Otley Road, LS16 5LX</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 267 6677</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://lusty-sonnet-rjb4.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">American</span>
+      </div>
+      <h3 class="restaurant-name">Spicy Chicken</h3>
+      <p class="restaurant-address">234 Roundhay Road, LS8 4HS</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 266 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://eager-mantra-9h47.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Thai</span>
+      </div>
+      <h3 class="restaurant-name">Thai Basil</h3>
+      <p class="restaurant-address">78 The Calls, LS2 7EY</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 244 1122</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://serene-muse-h5g9.here.now/" target="_blank" class="restaurant-card" data-city="Leeds">
+      <div class="card-header">
+        <span class="city-badge">Leeds</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Bengal Tandoori</h3>
+      <p class="restaurant-address">167 Beeston Road, LS11 5ND</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0113 270 3344</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <!-- Glasgow -->
+    <a href="https://ebony-sandal-9384.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Shish Mahal</h3>
+      <p class="restaurant-address">56 Sauchiehall Street, G2 3DE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 332 5566</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://zen-mustard-rryc.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Wok & Go</h3>
+      <p class="restaurant-address">234 Byres Road, G12 8TD</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 339 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://mossy-wisdom-ghgv.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Italian</span>
+      </div>
+      <h3 class="restaurant-name">Pizza Factory</h3>
+      <p class="restaurant-address">89 Argyle Street, G2 8BQ</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 248 2233</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://snowy-ginger-64me.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">British</span>
+      </div>
+      <h3 class="restaurant-name">The Chippy</h3>
+      <p class="restaurant-address">45 Great Western Road, G4 9AB</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 331 1100</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://subtle-castle-9pys.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Taj Mahal</h3>
+      <p class="restaurant-address">178 Pollokshaws Road, G41 2HG</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 423 7788</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://civic-parcel-mfvv.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Mediterranean</span>
+      </div>
+      <h3 class="restaurant-name">Kebab King</h3>
+      <p class="restaurant-address">56 Trongate, G1 5ES</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 552 4455</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://sable-vigil-8gdj.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Chinese</span>
+      </div>
+      <h3 class="restaurant-name">Lucky Dragon</h3>
+      <p class="restaurant-address">123 Hope Street, G2 6LL</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 221 6677</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://quiet-quasar-3gg7.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">American</span>
+      </div>
+      <h3 class="restaurant-name">Chicken Shack</h3>
+      <p class="restaurant-address">234 Dumbarton Road, G11 6VE</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 334 8899</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://vivid-pickle-fps5.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Thai</span>
+      </div>
+      <h3 class="restaurant-name">Thai Garden</h3>
+      <p class="restaurant-address">78 Ashton Lane, G12 8SJ</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 334 1122</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+
+    <a href="https://brisk-trellis-kc7m.here.now/" target="_blank" class="restaurant-card" data-city="Glasgow">
+      <div class="card-header">
+        <span class="city-badge">Glasgow</span>
+        <span class="cuisine-type">Indian</span>
+      </div>
+      <h3 class="restaurant-name">Curry House</h3>
+      <p class="restaurant-address">167 Rutherglen Road, G5 0HY</p>
+      <div class="card-footer">
+        <span class="restaurant-phone">0141 429 3344</span>
+        <span class="view-site">View Site</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Counter Section -->
+<section class="counter-section">
+  <div class="counter-grid">
+    <div class="counter-item">
+      <div class="counter-num" data-target="50">0</div>
+      <div class="counter-label">Websites</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-num" data-target="5">0</div>
+      <div class="counter-label">Cities</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-num" data-target="9">0</div>
+      <div class="counter-label">Cuisines</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-num" data-target="100">0</div>
+      <div class="counter-label">% Uptime</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">Beautiful Websites Agent</div>
+  <p class="footer-text">Built with Cinematic Site Modules Toolkit</p>
+  <p class="footer-text">GitHub: <a href="https://github.com/Tigha66/beautiful-websites" class="footer-link">Tigha66/beautiful-websites</a></p>
+  <p class="footer-date">April 3, 2026 - All sites live and permanent</p>
+</footer>
+
+<script>
+(function() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ═══ Mesh Gradient Background ═══
+  function initMesh() {
+    var canvas = document.getElementById('meshCanvas');
+    var ctx = canvas.getContext('2d');
+    var colors = [
+      'rgba(212, 169, 98, 0.15)',
+      'rgba(232, 121, 58, 0.12)',
+      'rgba(94, 173, 181, 0.1)',
+      'rgba(168, 116, 142, 0.1)'
+    ];
+    var blobs = colors.map(function(c) {
+      return {
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: 0.3 + Math.random() * 0.25,
+        color: c
+      };
+    });
+
+    function resize() {
+      canvas.width = window.innerWidth * 2;
+      canvas.height = window.innerHeight * 2;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function draw() {
+      var w = canvas.width, h = canvas.height;
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(0, 0, w, h);
+
+      blobs.forEach(function(b) {
+        b.x += b.vx / w;
+        b.y += b.vy / h;
+        if (b.x < -0.2 || b.x > 1.2) b.vx *= -1;
+        if (b.y < -0.2 || b.y > 1.2) b.vy *= -1;
+
+        var grd = ctx.createRadialGradient(b.x * w, b.y * h, 0, b.x * w, b.y * h, b.r * Math.max(w, h));
+        grd.addColorStop(0, b.color);
+        grd.addColorStop(1, 'transparent');
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+      });
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+  initMesh();
+
+  // ═══ Hero Text Mask Reveal ═══
+  var heroSection = document.querySelector('.hero-section');
+
+  // Animate hero label
+  gsap.to('.hero-label', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    delay: 0.3,
+    ease: 'power2.out'
+  });
+
+  // Text mask reveal on scroll
+  gsap.to('.hero-title-fill', {
+    clipPath: 'inset(0% 0 0 0)',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: heroSection,
+      start: 'top top',
+      end: '50% center',
+      scrub: 0.5
+    }
+  });
+
+  // Fade in subtitle and stats
+  gsap.to('.hero-subtitle', {
+    opacity: 1,
+    scrollTrigger: {
+      trigger: heroSection,
+      start: '30% top',
+      end: '50% top',
+      scrub: true
+    }
+  });
+
+  gsap.to('.hero-stats', {
+    opacity: 1,
+    scrollTrigger: {
+      trigger: heroSection,
+      start: '35% top',
+      end: '55% top',
+      scrub: true
+    }
+  });
+
+  // ═══ Kinetic Marquee ═══
+  document.querySelectorAll('.marquee-row').forEach(function(row) {
+    var content = row.querySelector('.marquee-content');
+    var clone = content.cloneNode(true);
+    row.appendChild(clone);
+  });
+
+  var marqueeRows = document.querySelectorAll('.marquee-row');
+  var baseSpeed = 60;
+  var scrollVelocity = 0;
+
+  ScrollTrigger.create({
+    onUpdate: function(self) {
+      scrollVelocity = Math.abs(self.getVelocity());
+    }
+  });
+
+  marqueeRows.forEach(function(row) {
+    var content = row.querySelector('.marquee-content');
+    var direction = row.dataset.direction === 'right' ? 1 : -1;
+    var speedMult = parseFloat(row.dataset.speed) || 1;
+    var contentWidth = content.offsetWidth;
+    var x = direction === -1 ? 0 : -contentWidth;
+
+    function animate() {
+      var speed = (baseSpeed + scrollVelocity * 0.1) * speedMult;
+      x += direction * -1 * speed / 60;
+
+      if (direction === -1 && x <= -contentWidth) x += contentWidth;
+      if (direction === 1 && x >= 0) x -= contentWidth;
+
+      row.style.transform = 'translateX(' + x + 'px)';
+      requestAnimationFrame(animate);
+    }
+    animate();
+  });
+
+  // ═══ Spotlight Border Cards ═══
+  var grid = document.getElementById('restaurantGrid');
+  grid.addEventListener('mousemove', function(e) {
+    var cards = grid.querySelectorAll('.restaurant-card');
+    cards.forEach(function(card) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  // ═══ City Filter ═══
+  var cityBtns = document.querySelectorAll('.city-btn');
+  var restaurantCards = document.querySelectorAll('.restaurant-card');
+
+  cityBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var city = this.dataset.city;
+
+      cityBtns.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+
+      restaurantCards.forEach(function(card) {
+        if (city === 'all' || card.dataset.city === city) {
+          card.style.display = 'flex';
+          gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // ═══ Counter Animation ═══
+  var counterItems = document.querySelectorAll('.counter-item');
+  counterItems.forEach(function(item) {
+    var numEl = item.querySelector('.counter-num');
+    var target = parseInt(numEl.dataset.target);
+
+    ScrollTrigger.create({
+      trigger: item,
+      start: 'top 80%',
+      onEnter: function() {
+        gsap.to(item, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' });
+        gsap.to({ val: 0 }, {
+          val: target,
+          duration: 2,
+          ease: 'power2.out',
+          onUpdate: function() {
+            numEl.textContent = Math.round(this.targets()[0].val);
+          }
+        });
+      }
+    });
+  });
+
+  // ═══ Fade Up Animations ═══
+  gsap.utils.toArray('.fade-up').forEach(function(el) {
+    gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%'
+      }
+    });
+  });
+
+  // ═══ Card Stagger Animation on Load ═══
+  gsap.fromTo('.restaurant-card',
+    { opacity: 0, y: 30 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+      stagger: 0.02,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.restaurant-grid',
+        start: 'top 80%'
+      }
+    }
+  );
+})();
+</script>
+
+</body>
+</html>
