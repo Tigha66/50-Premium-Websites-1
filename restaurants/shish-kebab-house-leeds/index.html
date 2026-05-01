@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shish Kebab House | Mediterranean Restaurant in Leeds</title>
+<meta name="description" content="Shish Kebab House - Authentic Mediterranean cuisine in Leeds. 56 Kirkgate, LS2 7DJ. Call 0113 243 4455 to order.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface2: #161619;
+    --text: #eae7e2;
+    --muted: #5a5a5e;
+    --border: #1e1e22;
+    --primary: #0077b6;
+    --secondary: #f8961e;
+    --accent: #43aa8b;
+    --r: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Mesh Gradient Background */
+  .mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .mesh-bg canvas { width: 100%; height: 100%; }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .hero-title {
+    font-size: clamp(40px, 10vw, 100px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-cuisine {
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 32px;
+    opacity: 0;
+  }
+  .hero-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+  }
+  .hero-address, .hero-phone {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .hero-phone a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    padding: 16px 40px;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+
+  /* Scroll Hint */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--primary), transparent);
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  /* Menu Section */
+  .menu-section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+  }
+
+  /* Menu Grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .menu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .menu-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+  }
+  .menu-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .menu-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .menu-card-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* About Section */
+  .about-section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .about-text {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .contact-item {
+    text-align: center;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .contact-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  .contact-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .contact-value {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .contact-value a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .contact-value a:hover {
+    color: var(--primary);
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .footer-brand {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .footer-text {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Kinetic Marquee */
+  .marquee-section {
+    position: relative;
+    z-index: 1;
+    padding: 40px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .marquee-row {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 32px;
+    font-size: clamp(24px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(234,231,226,0.15);
+  }
+  .marquee-item .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin: 0 24px;
+    opacity: 0.5;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px; }
+    .menu-section, .contact-section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mesh Gradient Background -->
+<div class="mesh-bg">
+  <canvas id="meshCanvas"></canvas>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Mediterranean Cuisine
+  </div>
+  <h1 class="hero-title"><span>Shish Kebab House</span></h1>
+  <p class="hero-cuisine">Authentic Mediterranean in Leeds</p>
+  <div class="hero-info">
+    <p class="hero-address">56 Kirkgate, LS2 7DJ</p>
+    <p class="hero-phone">Call to Order: <a href="tel:01132434455">0113 243 4455</a></p>
+  </div>
+  <a href="tel:01132434455" class="cta-btn">
+    Order Now
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <div class="scroll-hint">Explore Menu</div>
+</section>
+
+<!-- Marquee -->
+<section class="marquee-section">
+  <div class="marquee-row">
+    <span class="marquee-item">Shish Kebab House<span class="dot"></span></span>
+    <span class="marquee-item">Mediterranean<span class="dot"></span></span>
+    <span class="marquee-item">Leeds<span class="dot"></span></span>
+    <span class="marquee-item">Fresh & Delicious<span class="dot"></span></span>
+    <span class="marquee-item">Shish Kebab House<span class="dot"></span></span>
+    <span class="marquee-item">Mediterranean<span class="dot"></span></span>
+    <span class="marquee-item">Leeds<span class="dot"></span></span>
+    <span class="marquee-item">Fresh & Delicious<span class="dot"></span></span>
+  </div>
+</section>
+
+<!-- Menu Section -->
+<section class="menu-section">
+  <div class="section-tag">Our Menu</div>
+  <h2 class="section-title">Popular Dishes</h2>
+  <div class="menu-grid">
+    
+    <div class="menu-card">
+      <h3>Lamb Doner Kebab</h3>
+      <p>Sliced lamb with salad in pitta</p>
+      <span class="menu-card-price">£8.50</span>
+    </div>
+  
+    <div class="menu-card">
+      <h3>Chicken Shish</h3>
+      <p>Marinated chicken skewers</p>
+      <span class="menu-card-price">£9.50</span>
+    </div>
+  
+    <div class="menu-card">
+      <h3>Mixed Grill Platter</h3>
+      <p>Selection of grilled meats</p>
+      <span class="menu-card-price">£14.95</span>
+    </div>
+  
+    <div class="menu-card">
+      <h3>Falafel Wrap</h3>
+      <p>Crispy falafel with hummus</p>
+      <span class="menu-card-price">£6.95</span>
+    </div>
+  
+    <div class="menu-card">
+      <h3>Halloumi Salad</h3>
+      <p>Grilled halloumi with fresh salad</p>
+      <span class="menu-card-price">£7.50</span>
+    </div>
+  
+    <div class="menu-card">
+      <h3>Baklava</h3>
+      <p>Sweet pastry with nuts and honey</p>
+      <span class="menu-card-price">£3.50</span>
+    </div>
+  
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="about-content">
+    <div class="section-tag">About Us</div>
+    <h2 class="section-title">Welcome to Shish Kebab House</h2>
+    <p class="about-text">We are a family-run mediterranean restaurant located in the heart of Leeds. Our chefs bring authentic flavors from traditional recipes passed down through generations. We use only the freshest ingredients to create dishes that will transport your taste buds.</p>
+    <p class="about-text">Whether you're dining in or ordering takeaway, we promise an unforgettable culinary experience. Visit us at 56 Kirkgate, LS2 7DJ or call 0113 243 4455 to place your order.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <div style="text-align:center">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Contact & Location</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div class="contact-label">Address</div>
+      <div class="contact-value">56 Kirkgate, LS2 7DJ</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-value"><a href="tel:01132434455">0113 243 4455</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div class="contact-label">Hours</div>
+      <div class="contact-value">Mon-Sun: 11am - 11pm</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">Shish Kebab House</div>
+  <p class="footer-text">Mediterranean Restaurant in Leeds</p>
+</footer>
+
+<script>
+(function() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Mesh Gradient
+  var canvas = document.getElementById('meshCanvas');
+  var ctx = canvas.getContext('2d');
+  var colors = [
+    'rgba(0, 119, 182, 0.12)',
+    'rgba(248, 150, 30, 0.08)',
+    'rgba(67, 170, 139, 0.1)',
+    'rgba(100, 100, 120, 0.08)'
+  ];
+  var blobs = colors.map(function(c) {
+    return { x: Math.random(), y: Math.random(), vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, r: 0.3+Math.random()*0.2, color: c };
+  });
+
+  function resize() { canvas.width = window.innerWidth*2; canvas.height = window.innerHeight*2; }
+  resize(); window.addEventListener('resize', resize);
+
+  function draw() {
+    var w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#09090b'; ctx.fillRect(0,0,w,h);
+    blobs.forEach(function(b) {
+      b.x += b.vx/w; b.y += b.vy/h;
+      if (b.x < -0.2 || b.x > 1.2) b.vx *= -1;
+      if (b.y < -0.2 || b.y > 1.2) b.vy *= -1;
+      var grd = ctx.createRadialGradient(b.x*w, b.y*h, 0, b.x*w, b.y*h, b.r*Math.max(w,h));
+      grd.addColorStop(0, b.color); grd.addColorStop(1, 'transparent');
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = grd; ctx.fillRect(0,0,w,h);
+      ctx.globalCompositeOperation = 'source-over';
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Hero Animations
+  gsap.to('.hero-badge', { opacity: 1, y: 0, duration: 0.8, delay: 0.2 });
+  gsap.to('.hero-title', { opacity: 1, y: 0, duration: 1, delay: 0.4 });
+  gsap.to('.hero-cuisine', { opacity: 1, duration: 0.8, delay: 0.6 });
+  gsap.to('.hero-info', { opacity: 1, duration: 0.8, delay: 0.8 });
+  gsap.to('.cta-btn', { opacity: 1, duration: 0.8, delay: 1 });
+  gsap.to('.scroll-hint', { opacity: 1, duration: 0.8, delay: 1.2 });
+
+  // Menu Cards
+  gsap.utils.toArray('.menu-card').forEach(function(card, i) {
+    gsap.to(card, {
+      opacity: 1, y: 0, duration: 0.6, delay: i * 0.1,
+      scrollTrigger: { trigger: card, start: 'top 85%' }
+    });
+  });
+
+  // Contact Items
+  gsap.utils.toArray('.contact-item').forEach(function(item, i) {
+    gsap.to(item, {
+      opacity: 1, y: 0, duration: 0.6, delay: i * 0.15,
+      scrollTrigger: { trigger: item, start: 'top 85%' }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

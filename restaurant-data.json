@@ -1,0 +1,402 @@
+[
+  {
+    "name": "Shanghai Restaurant",
+    "address": "8 Faulkner Street, M1 4EE",
+    "city": "Manchester",
+    "cuisine": "Chinese",
+    "phone": "0161 236 2888",
+    "slug": "shanghai-restaurant-manchester"
+  },
+  {
+    "name": "The Curry Hut",
+    "address": "142 Wilmslow Road, M14 5AH",
+    "city": "Manchester",
+    "cuisine": "Indian",
+    "phone": "0161 224 7799",
+    "slug": "curry-hut-manchester"
+  },
+  {
+    "name": "Golden Dragon Takeaway",
+    "address": "78 Oxford Road, M1 5NH",
+    "city": "Manchester",
+    "cuisine": "Chinese",
+    "phone": "0161 273 6655",
+    "slug": "golden-dragon-manchester"
+  },
+  {
+    "name": "Pizza Palace",
+    "address": "234 Deansgate, M3 4BQ",
+    "city": "Manchester",
+    "cuisine": "Italian",
+    "phone": "0161 832 1122",
+    "slug": "pizza-palace-manchester"
+  },
+  {
+    "name": "Tandoori Grill",
+    "address": "56 Curry Mile, M14 6NA",
+    "city": "Manchester",
+    "cuisine": "Indian",
+    "phone": "0161 225 9988",
+    "slug": "tandoori-grill-manchester"
+  },
+  {
+    "name": "Fish & Chips Express",
+    "address": "89 Market Street, M1 1PW",
+    "city": "Manchester",
+    "cuisine": "British",
+    "phone": "0161 237 4433",
+    "slug": "fish-chips-express-manchester"
+  },
+  {
+    "name": "Kebab Kingdom",
+    "address": "167 Portland Street, M1 6DJ",
+    "city": "Manchester",
+    "cuisine": "Mediterranean",
+    "phone": "0161 228 5566",
+    "slug": "kebab-kingdom-manchester"
+  },
+  {
+    "name": "Chicken Inn",
+    "address": "45 Piccadilly, M1 2AP",
+    "city": "Manchester",
+    "cuisine": "American",
+    "phone": "0161 234 7788",
+    "slug": "chicken-inn-manchester"
+  },
+  {
+    "name": "Thai Orchid",
+    "address": "123 King Street, M2 4WU",
+    "city": "Manchester",
+    "cuisine": "Thai",
+    "phone": "0161 839 2211",
+    "slug": "thai-orchid-manchester"
+  },
+  {
+    "name": "Bengal Spice",
+    "address": "201 Stockport Road, M13 0PG",
+    "city": "Manchester",
+    "cuisine": "Indian",
+    "phone": "0161 271 3344",
+    "slug": "bengal-spice-manchester"
+  },
+  {
+    "name": "Lahore Karahi",
+    "address": "348 Stratford Road, B11 4AE",
+    "city": "Birmingham",
+    "cuisine": "Pakistani",
+    "phone": "0121 772 5566",
+    "slug": "lahore-karahi-birmingham"
+  },
+  {
+    "name": "Golden Wok",
+    "address": "67 High Street, B4 7SL",
+    "city": "Birmingham",
+    "cuisine": "Chinese",
+    "phone": "0121 236 8899",
+    "slug": "golden-wok-birmingham"
+  },
+  {
+    "name": "Pizza House",
+    "address": "189 Broad Street, B15 1AY",
+    "city": "Birmingham",
+    "cuisine": "Italian",
+    "phone": "0121 643 2233",
+    "slug": "pizza-house-birmingham"
+  },
+  {
+    "name": "The Chip Shop",
+    "address": "45 Bull Ring, B5 4BU",
+    "city": "Birmingham",
+    "cuisine": "British",
+    "phone": "0121 632 1100",
+    "slug": "chip-shop-birmingham"
+  },
+  {
+    "name": "Spice Village",
+    "address": "278 Ladypool Road, B12 8JU",
+    "city": "Birmingham",
+    "cuisine": "Indian",
+    "phone": "0121 449 7788",
+    "slug": "spice-village-birmingham"
+  },
+  {
+    "name": "Istanbul Kebab",
+    "address": "92 Corporation Street, B4 6TB",
+    "city": "Birmingham",
+    "cuisine": "Turkish",
+    "phone": "0121 233 4455",
+    "slug": "istanbul-kebab-birmingham"
+  },
+  {
+    "name": "Dragon Palace",
+    "address": "156 Hagley Road, B16 9NZ",
+    "city": "Birmingham",
+    "cuisine": "Chinese",
+    "phone": "0121 454 6677",
+    "slug": "dragon-palace-birmingham"
+  },
+  {
+    "name": "Morley's Chicken",
+    "address": "234 Soho Road, B21 9LR",
+    "city": "Birmingham",
+    "cuisine": "American",
+    "phone": "0121 554 8899",
+    "slug": "morleys-chicken-birmingham"
+  },
+  {
+    "name": "Taste of India",
+    "address": "78 Moseley Road, B12 0DP",
+    "city": "Birmingham",
+    "cuisine": "Indian",
+    "phone": "0121 449 1122",
+    "slug": "taste-of-india-birmingham"
+  },
+  {
+    "name": "Seaside Fish Bar",
+    "address": "45 Digbeth, B5 6DY",
+    "city": "Birmingham",
+    "cuisine": "British",
+    "phone": "0121 622 3344",
+    "slug": "seaside-fish-bar-birmingham"
+  },
+  {
+    "name": "Lucky Star Chinese",
+    "address": "145 Whitechapel Road, E1 1DT",
+    "city": "London",
+    "cuisine": "Chinese",
+    "phone": "020 7247 5566",
+    "slug": "lucky-star-london"
+  },
+  {
+    "name": "Brick Lane Curry House",
+    "address": "78 Brick Lane, E1 6RL",
+    "city": "London",
+    "cuisine": "Indian",
+    "phone": "020 7377 8899",
+    "slug": "brick-lane-curry-london"
+  },
+  {
+    "name": "Soho Pizza",
+    "address": "34 Old Compton Street, W1D 4TF",
+    "city": "London",
+    "cuisine": "Italian",
+    "phone": "020 7437 2233",
+    "slug": "soho-pizza-london"
+  },
+  {
+    "name": "Camden Fish & Chips",
+    "address": "89 Camden High Street, NW1 7JE",
+    "city": "London",
+    "cuisine": "British",
+    "phone": "020 7485 1100",
+    "slug": "camden-fish-chips-london"
+  },
+  {
+    "name": "Tandoori Nights",
+    "address": "234 Edgware Road, W2 1DH",
+    "city": "London",
+    "cuisine": "Indian",
+    "phone": "020 7723 7788",
+    "slug": "tandoori-nights-london"
+  },
+  {
+    "name": "Kebab Express",
+    "address": "56 King's Cross Road, WC1X 9LW",
+    "city": "London",
+    "cuisine": "Mediterranean",
+    "phone": "020 7833 4455",
+    "slug": "kebab-express-london"
+  },
+  {
+    "name": "Golden Dragon",
+    "address": "167 Gerrard Street, W1D 7JE",
+    "city": "London",
+    "cuisine": "Chinese",
+    "phone": "020 7437 6677",
+    "slug": "golden-dragon-london"
+  },
+  {
+    "name": "Chicken Cottage",
+    "address": "278 Brixton Road, SW9 6DE",
+    "city": "London",
+    "cuisine": "American",
+    "phone": "020 7738 8899",
+    "slug": "chicken-cottage-london"
+  },
+  {
+    "name": "Bangkok Street Food",
+    "address": "45 Old Street, EC1V 9HX",
+    "city": "London",
+    "cuisine": "Thai",
+    "phone": "020 7253 1122",
+    "slug": "bangkok-street-food-london"
+  },
+  {
+    "name": "Mediterranean Grill",
+    "address": "123 Green Lanes, N16 9DR",
+    "city": "London",
+    "cuisine": "Mediterranean",
+    "phone": "020 8800 3344",
+    "slug": "mediterranean-grill-london"
+  },
+  {
+    "name": "Pakistani Karahi",
+    "address": "67 Potternewton Lane, LS7 3LW",
+    "city": "Leeds",
+    "cuisine": "Pakistani",
+    "phone": "0113 266 5566",
+    "slug": "pakistani-karahi-leeds"
+  },
+  {
+    "name": "Golden Palace",
+    "address": "234 Meanwood Road, LS6 4HS",
+    "city": "Leeds",
+    "cuisine": "Indian",
+    "phone": "0113 275 8899",
+    "slug": "golden-palace-leeds"
+  },
+  {
+    "name": "Pizza Delight",
+    "address": "89 Briggate, LS1 6BR",
+    "city": "Leeds",
+    "cuisine": "Italian",
+    "phone": "0113 245 2233",
+    "slug": "pizza-delight-leeds"
+  },
+  {
+    "name": "The Fish Bar",
+    "address": "45 Headingley Lane, LS6 2AS",
+    "city": "Leeds",
+    "cuisine": "British",
+    "phone": "0113 274 1100",
+    "slug": "fish-bar-leeds"
+  },
+  {
+    "name": "Curry Garden",
+    "address": "178 Harehills Lane, LS8 5BD",
+    "city": "Leeds",
+    "cuisine": "Indian",
+    "phone": "0113 249 7788",
+    "slug": "curry-garden-leeds"
+  },
+  {
+    "name": "Shish Kebab House",
+    "address": "56 Kirkgate, LS2 7DJ",
+    "city": "Leeds",
+    "cuisine": "Mediterranean",
+    "phone": "0113 243 4455",
+    "slug": "shish-kebab-house-leeds"
+  },
+  {
+    "name": "China Garden",
+    "address": "123 Otley Road, LS16 5LX",
+    "city": "Leeds",
+    "cuisine": "Chinese",
+    "phone": "0113 267 6677",
+    "slug": "china-garden-leeds"
+  },
+  {
+    "name": "Spicy Chicken",
+    "address": "234 Roundhay Road, LS8 4HS",
+    "city": "Leeds",
+    "cuisine": "American",
+    "phone": "0113 266 8899",
+    "slug": "spicy-chicken-leeds"
+  },
+  {
+    "name": "Thai Basil",
+    "address": "78 The Calls, LS2 7EY",
+    "city": "Leeds",
+    "cuisine": "Thai",
+    "phone": "0113 244 1122",
+    "slug": "thai-basil-leeds"
+  },
+  {
+    "name": "Bengal Tandoori",
+    "address": "167 Beeston Road, LS11 5ND",
+    "city": "Leeds",
+    "cuisine": "Indian",
+    "phone": "0113 270 3344",
+    "slug": "bengal-tandoori-leeds"
+  },
+  {
+    "name": "Shish Mahal",
+    "address": "56 Sauchiehall Street, G2 3DE",
+    "city": "Glasgow",
+    "cuisine": "Indian",
+    "phone": "0141 332 5566",
+    "slug": "shish-mahal-glasgow"
+  },
+  {
+    "name": "Wok & Go",
+    "address": "234 Byres Road, G12 8TD",
+    "city": "Glasgow",
+    "cuisine": "Chinese",
+    "phone": "0141 339 8899",
+    "slug": "wok-and-go-glasgow"
+  },
+  {
+    "name": "Pizza Factory",
+    "address": "89 Argyle Street, G2 8BQ",
+    "city": "Glasgow",
+    "cuisine": "Italian",
+    "phone": "0141 248 2233",
+    "slug": "pizza-factory-glasgow"
+  },
+  {
+    "name": "The Chippy",
+    "address": "45 Great Western Road, G4 9AB",
+    "city": "Glasgow",
+    "cuisine": "British",
+    "phone": "0141 331 1100",
+    "slug": "the-chippy-glasgow"
+  },
+  {
+    "name": "Taj Mahal",
+    "address": "178 Pollokshaws Road, G41 2HG",
+    "city": "Glasgow",
+    "cuisine": "Indian",
+    "phone": "0141 423 7788",
+    "slug": "taj-mahal-glasgow"
+  },
+  {
+    "name": "Kebab King",
+    "address": "56 Trongate, G1 5ES",
+    "city": "Glasgow",
+    "cuisine": "Mediterranean",
+    "phone": "0141 552 4455",
+    "slug": "kebab-king-glasgow"
+  },
+  {
+    "name": "Lucky Dragon",
+    "address": "123 Hope Street, G2 6LL",
+    "city": "Glasgow",
+    "cuisine": "Chinese",
+    "phone": "0141 221 6677",
+    "slug": "lucky-dragon-glasgow"
+  },
+  {
+    "name": "Chicken Shack",
+    "address": "234 Dumbarton Road, G11 6VE",
+    "city": "Glasgow",
+    "cuisine": "American",
+    "phone": "0141 334 8899",
+    "slug": "chicken-shack-glasgow"
+  },
+  {
+    "name": "Thai Garden",
+    "address": "78 Ashton Lane, G12 8SJ",
+    "city": "Glasgow",
+    "cuisine": "Thai",
+    "phone": "0141 334 1122",
+    "slug": "thai-garden-glasgow"
+  },
+  {
+    "name": "Curry House",
+    "address": "167 Rutherglen Road, G5 0HY",
+    "city": "Glasgow",
+    "cuisine": "Indian",
+    "phone": "0141 429 3344",
+    "slug": "curry-house-glasgow"
+  }
+]
